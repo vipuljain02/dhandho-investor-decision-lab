@@ -1,0 +1,16 @@
+# render.yaml for Dhandho Investor Decision Lab backend
+services:
+  - type: web
+    name: dhandho-investor-decision-lab
+    env: node
+    plan: free
+    branch: main
+    buildCommand: 'npm install'
+    startCommand: 'npm start'
+    envVars:
+      - key: FINNHUB_API_KEY
+        sync: false
+      - key: NEWSAPI_KEY
+        sync: false
+      - key: CACHE_TTL_SECONDS
+        value: '60'

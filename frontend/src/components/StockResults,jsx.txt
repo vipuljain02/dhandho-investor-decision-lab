@@ -1,0 +1,21 @@
+import React from "react";
+
+function StockResults({ stocks }) {
+  if (stocks.length === 0) {
+    return <p>No stocks added yet.</p>;
+  }
+
+  return (
+    <div className="stock-results">
+      {stocks.map((stock, index) => (
+        <div key={index} className="stock-card">
+          <h3>{stock.symbol}</h3>
+          <p>Price: ₹{stock.price}</p>
+          <p>Date: {stock.date}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default StockResults;
